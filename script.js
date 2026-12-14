@@ -75,32 +75,6 @@
     updateActive();
   }
 
-  /* ---------- Gentle reveal on scroll ---------- */
-
-  const revealItems = document.querySelectorAll(".reveal");
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!("IntersectionObserver" in window) || reduceMotion) {
-    revealItems.forEach((el) => el.classList.add("is-visible"));
-  } else {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    revealItems.forEach((el, i) => {
-      el.style.transitionDelay = `${Math.min(i % 3, 2) * 70}ms`;
-      observer.observe(el);
-    });
-    // Safety net: never leave content hidden.
-    window.addEventListener("load", () => {
-      setTimeout(() => revealItems.forEach((el) => {
-        if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add("is-visible");
-      }), 300);
-    });
-  }
-
   /* ---------- Copy BibTeX ---------- */
 
   document.querySelectorAll(".copy-btn").forEach((button) => {

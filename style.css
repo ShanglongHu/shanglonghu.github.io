@@ -653,16 +653,6 @@ html:not(.js) .copy-btn { display: none; }
 .footer a { color: var(--muted); }
 .footer a:hover { color: var(--accent); }
 
-/* ---------- Scroll reveal (only when JS is running) ---------- */
-
-.js .reveal {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1);
-}
-.js .reveal.is-visible { opacity: 1; transform: none; }
-.js .interest.reveal.is-visible:hover { transform: translateY(-2px); }
-
 /* ---------- Responsive ---------- */
 
 @media (max-width: 900px) {
@@ -736,13 +726,11 @@ html:not(.js) .copy-btn { display: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  .js .reveal { opacity: 1; transform: none; }
   .interest:hover, .socials a:hover, .badge-link:hover { transform: none; }
 }
 
 @media print {
   .topbar, .theme-toggle, .skip-link, .copy-btn { display: none !important; }
   body { background: #fff; color: #000; }
-  .js .reveal { opacity: 1; transform: none; }
   .paper, .interest, .news { box-shadow: none; }
 }
