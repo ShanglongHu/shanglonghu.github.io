@@ -83,28 +83,53 @@
     updateActive();
   }
 
+  /* ---------- Clipboard ---------- */
+
+  const copyText = async (text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (e) {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      let copied = false;
+      try { copied = document.execCommand("copy"); } catch (err) { /* clipboard unavailable */ }
+      area.remove();
+      return copied;
+    }
+  };
+
+  const emailToast = document.querySelector(".email-toast");
+  let emailToastTimer;
+  let emailToastClearTimer;
+  document.querySelectorAll(".copy-email").forEach((link) => {
+    link.addEventListener("click", async (event) => {
+      event.preventDefault();
+      const email = link.getAttribute("href").slice("mailto:".length);
+      const copied = await copyText(email);
+      clearTimeout(emailToastTimer);
+      clearTimeout(emailToastClearTimer);
+      emailToast.textContent = copied ? "Email copied to clipboard" : `Could not copy. Email: ${email}`;
+      emailToast.classList.add("is-visible");
+      emailToastTimer = setTimeout(() => {
+        emailToast.classList.remove("is-visible");
+        emailToastClearTimer = setTimeout(() => { emailToast.textContent = ""; }, 250);
+      }, 3000);
+    });
+  });
+
   /* ---------- Copy BibTeX ---------- */
 
   document.querySelectorAll(".copy-btn").forEach((button) => {
     button.addEventListener("click", async () => {
       const target = document.getElementById(button.dataset.copyTarget || "");
       if (!target) return;
-      const text = target.textContent.trim();
-      let ok = false;
-      try {
-        await navigator.clipboard.writeText(text);
-        ok = true;
-      } catch (e) {
-        const area = document.createElement("textarea");
-        area.value = text;
-        area.setAttribute("readonly", "");
-        area.style.position = "fixed";
-        area.style.opacity = "0";
-        document.body.appendChild(area);
-        area.select();
-        try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
-        area.remove();
-      }
+      const ok = await copyText(target.textContent.trim());
       button.textContent = ok ? "Copied ✓" : "Press Ctrl+C";
       setTimeout(() => { button.textContent = "Copy"; }, 1800);
     });

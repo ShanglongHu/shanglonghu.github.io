@@ -29,8 +29,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"></noscript>
-  <link rel="stylesheet" href="./style.css?v=52">
-  <script defer src="./script.js?v=3"></script>
+  <link rel="stylesheet" href="./style.css?v=63">
+  <script defer src="./script.js?v=5"></script>
   <script defer src="./analytics.js?v=2"></script>
   <script type="application/ld+json">
     {
@@ -71,13 +71,11 @@
         <img class="headshot" src="./headshot.webp" width="480" height="480" alt="Portrait of Shanglong Hu" decoding="async" fetchpriority="high">
         <div class="profile-text">
           <h1 class="name">Shanglong Hu</h1>
-          <p class="role">Undergraduate · Mathematics &amp; Computer Science</p>
-          <p class="affiliation"><a href="https://www.sydney.edu.au/" target="_blank" rel="noopener noreferrer">The University of Sydney</a></p>
         </div>
       </div>
 
       <ul class="socials" aria-label="Contact and profiles">
-        <li><a href="mailto:shhu7334@uni.sydney.edu.au" aria-label="Email Shanglong Hu">
+        <li><a class="copy-email" href="mailto:shhu7334@uni.sydney.edu.au" aria-label="Copy Shanglong Hu's email address" title="Copy email address">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm9 7L3.5 7h17L12 12zm0 2.4L3 8.7V17h18V8.7l-9 5.7z"/></svg><span>Email</span>
         </a></li>
         <li><a href="https://scholar.google.com/citations?user=wJUHorMAAAAJ" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar profile">
@@ -103,18 +101,22 @@
 
     <main id="main-content" class="content" tabindex="-1">
       <section id="about" class="section">
-        <p class="intro">I am a Bachelor of Science student at the University of Sydney, majoring in <strong>Mathematics and Computer Science</strong>. My main research interest is <strong class="intro-key">Continual Reinforcement Learning</strong>, which I see as a way to study how minds can emerge through ongoing interaction with the world.</p>
+        <p class="intro">Hi, My name is Shanglong Hu. I am a Bachelor of Science student at the University of Sydney, majoring in <strong>Mathematics and Computer Science</strong>.<br>My main research interest is <strong class="intro-key">Continual Reinforcement Learning</strong>, which I see as a way to study how minds can emerge through ongoing interaction with the world.</p>
 
         <div class="news" aria-labelledby="news-title">
           <h3 id="news-title" class="news-title">News</h3>
           <ul class="news-list">
             <li>
               <time datetime="2026-12">Dec 2026</time>
+              <span>I am delighted to join the Shanghai Innovation Institute (SII) as a <strong>Research Assistant</strong>, under the supervision of <strong>Prof. Ying Wen</strong>!</span>
+            </li>
+            <li>
+              <time datetime="2026-12">Dec 2026</time>
               <span>Our paper on <strong>structural inference across minds</strong> was accepted at the AAAI 2027 Theory of Mind for AI (ToM4AI) Workshop. <a href="#paper-phantoms">Read the paper&nbsp;→</a></span>
             </li>
             <li>
               <time datetime="2026-11">Nov 2026</time>
-              <span>My paper on <strong>question drift</strong> was accepted as a <span class="badge badge-warm">Spotlight</span> at the NeurIPS 2026 Continual World Model Workshop. <a href="#paper-question-drift">Read the paper&nbsp;→</a></span>
+              <span>My paper on <strong>question drift</strong> was accepted as a <strong class="news-highlight">Spotlight</strong> at the NeurIPS 2026 Continual World Model Workshop. <a href="#paper-question-drift">Read the paper&nbsp;→</a></span>
             </li>
             <li>
               <time datetime="2026-07">Jul 2026</time>
@@ -219,6 +221,14 @@
       <section id="experience" class="section">
         <h2 class="section-title">Experience</h2>
         <ol class="timeline">
+          <li id="experience-sii" class="timeline-item">
+            <div class="timeline-content">
+              <p class="timeline-meta">Present · Shanghai</p>
+              <h3>Research Assistant, <a href="https://www.sii.edu.cn/" target="_blank" rel="noopener noreferrer">Shanghai Innovation Institute (SII)&nbsp;<svg width="0.85em" height="0.85em" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="none" d="M13 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-7M15 3h6v6m0-6-9 9"/></svg></a></h3>
+              <p class="timeline-note">Seed Program Intern</p>
+              <p class="timeline-project">Supervised by <a href="https://yingwen.io/" target="_blank" rel="noopener noreferrer">Prof. Ying Wen</a></p>
+            </div>
+          </li>
           <li class="timeline-item">
             <div class="timeline-content">
               <p class="timeline-meta"><time datetime="2026-07">July 2026</time> · Shanghai</p>
@@ -227,7 +237,7 @@
               <p class="timeline-project">Predictive State Representations for Continual Reinforcement Learning: An Exploratory Study</p>
               <a class="badge badge-warm badge-link timeline-award" href="./thoughtfulness-award.jpg" target="_blank" rel="noopener noreferrer" aria-label="View Thoughtfulness Award certificate, presented by Prof. Rich Sutton">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a6 6 0 0 0-3.6 10.8L7 22l5-2.6L17 22l-1.4-9.2A6 6 0 0 0 12 2zm0 2.2a3.8 3.8 0 1 1 0 7.6 3.8 3.8 0 0 1 0-7.6z"/></svg>
-                <span>Thoughtfulness Award<span class="timeline-award-presenter">Presented by Prof. Rich Sutton</span></span>
+                <span>Thoughtfulness Award <span class="timeline-award-presenter">· Presented by Prof. Rich Sutton</span></span>
                 <span aria-hidden="true">↗</span>
               </a>
             </div>
@@ -238,7 +248,7 @@
       <footer class="footer">
         <span>© 2026 Shanglong Hu · Updated Dec 2026</span>
         <nav aria-label="Footer">
-          <a href="mailto:shhu7334@uni.sydney.edu.au">Email</a>
+          <a class="copy-email" href="mailto:shhu7334@uni.sydney.edu.au" aria-label="Copy email address" title="Copy email address">Email</a>
           <a href="./privacy.html">Privacy</a>
           <a href="#page-top">Back to top ↑</a>
         </nav>
@@ -248,5 +258,6 @@
   <button class="back-to-top" type="button" aria-label="Back to top" title="Back to top" hidden>
     <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="none" d="M12 19V5m-6 6 6-6 6 6"/></svg>
   </button>
+  <div class="email-toast" role="status" aria-live="polite"></div>
 </body>
 </html>
