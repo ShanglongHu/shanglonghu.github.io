@@ -529,6 +529,7 @@ html:not(.js) .theme-toggle { display: none; }
   box-shadow: var(--shadow);
 }
 .paper { position: relative; }
+.paper + .paper { margin-top: 16px; }
 .paper::before {
   content: "";
   position: absolute;

@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"></noscript>
-  <link rel="stylesheet" href="./style.css?v=48">
+  <link rel="stylesheet" href="./style.css?v=49">
   <script defer src="./script.js?v=2"></script>
   <script defer src="./analytics.js?v=2"></script>
   <script type="application/ld+json">
@@ -111,8 +111,12 @@
           <h3 id="news-title" class="news-title">News</h3>
           <ul class="news-list">
             <li>
+              <time datetime="2026-12">Dec 2026</time>
+              <span>Our paper on <strong>structural inference across minds</strong> was accepted at the AAAI 2027 Theory of Mind for AI (ToM4AI) Workshop. <a href="#paper-phantoms">Read the paper&nbsp;→</a></span>
+            </li>
+            <li>
               <time datetime="2026-11">Nov 2026</time>
-              <span>My paper on <strong>question drift</strong> was accepted as a <span class="badge badge-warm">Spotlight</span> at the NeurIPS 2026 Continual World Model Workshop. <a href="#publication">Read the paper&nbsp;→</a></span>
+              <span>My paper on <strong>question drift</strong> was accepted as a <span class="badge badge-warm">Spotlight</span> at the NeurIPS 2026 Continual World Model Workshop. <a href="#paper-question-drift">Read the paper&nbsp;→</a></span>
             </li>
             <li>
               <time datetime="2026-07">Jul 2026</time>
@@ -126,7 +130,7 @@
         <h2 class="section-title">Research Interests</h2>
         <ul class="interest-grid">
           <li class="interest interest-primary">
-            <div class="interest-head"><span class="interest-num" aria-hidden="true">01</span><span class="badge">Primary focus</span></div>
+            <div class="interest-head"><span class="interest-num" aria-hidden="true">01</span></div>
             <h3>Continual Reinforcement Learning</h3>
             <p>I study the fundamental principles of <strong>agency and intelligence beyond human and biological paradigms</strong> through continual reinforcement learning. My focus is on how long-lived agents learn from observations, actions, and rewards, develop models for prediction and planning, and co-evolve with their worlds.</p>
           </li>
@@ -140,7 +144,41 @@
 
       <section id="publication" class="section">
         <h2 class="section-title">Papers</h2>
-        <article class="paper">
+        <article id="paper-phantoms" class="paper">
+          <div class="paper-body">
+            <div class="paper-tags">
+              <span class="badge">AAAI 2027 Workshop</span>
+              <span class="badge badge-warm">Accepted</span>
+            </div>
+            <h3 class="paper-title">Phantoms for Other Minds: Calibrating Structural Inference with Artificial Agents</h3>
+            <p class="paper-authors"><strong>Shanglong Hu</strong>, Zewen Shen</p>
+            <p class="paper-venue">AAAI 2027 Workshop on Theory of Mind for AI (ToM4AI)</p>
+            <p class="paper-tldr"><span>TL;DR</span> On reinforcement learning and active inference agents with known ground truth, structural alignment is confident yet wrong when one agent projects goals onto another, even without world symmetry. We call this the <strong>projection illusion</strong>.</p>
+            <div class="paper-links">
+              <a class="btn btn-primary" href="./ShanglongHu_Phantoms_for_Other_Minds.pdf" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5L13 3.5zM8 13h8v1.6H8V13zm0 3.4h8V18H8v-1.6z"/></svg>PDF (submission)</a>
+              <a class="btn" href="https://tom4ai.github.io/events/AAAI2027/" target="_blank" rel="noopener noreferrer">Workshop</a>
+            </div>
+            <details class="paper-more">
+              <summary>Abstract</summary>
+              <p>Theory of Mind (ToM) asks what another agent believes; a harder question is how things seem to it. Consciousness science aligns qualia structures across individuals, and a recent proposal grades such inferences from isomorphism through adjunction to none, but the grading is informal and unchecked against ground truth. For symmetric structures, exact adjunctions reduce to isometries, so what can be graded is approximate isometry (Gromov–Hausdorff distance), along two axes: defect and ambiguity. We test both on phantoms: reinforcement learning and active inference agents whose true correspondence is known. Ambiguity matches theory, yet confidence and correctness come apart. When one of two agents in the same world learns rotated goals, alignment stays confident but sends 36–70% of states to their goal-role counterparts; in a world without symmetry, 65% go there from behaviour alone. We call this the <strong>projection illusion</strong>: alignment confidence must be calibrated before it is trusted on people or machines.</p>
+            </details>
+            <details class="paper-more">
+              <summary>BibTeX</summary>
+              <div class="bibtex">
+                <button class="copy-btn" type="button" data-copy-target="bibtex-hu2027phantoms">Copy</button>
+<pre id="bibtex-hu2027phantoms"><code>@misc{hu2027phantoms,
+  title     = {Phantoms for Other Minds: Calibrating Structural
+               Inference with Artificial Agents},
+  author    = {Hu, Shanglong and Shen, Zewen},
+  year      = {2027},
+  note      = {Accepted at the AAAI 2027 Workshop on Theory of Mind for AI (ToM4AI)}
+}</code></pre>
+              </div>
+            </details>
+          </div>
+        </article>
+        <article id="paper-question-drift" class="paper">
           <div class="paper-body">
             <div class="paper-tags">
               <span class="badge">NeurIPS 2026 Workshop</span>
