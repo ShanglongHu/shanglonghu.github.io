@@ -185,6 +185,7 @@ svg { fill: currentColor; }
 
 .theme-toggle {
   display: inline-grid;
+  flex: none;
   place-items: center;
   width: 36px;
   height: 36px;
@@ -804,6 +805,12 @@ html:not(.js) .copy-btn { display: none; }
 
 @media (orientation: landscape) {
   .headshot { width: calc(var(--headshot-size) * .9); height: calc(var(--headshot-size) * .9); }
+}
+
+@media (max-width: 360px) {
+  .topbar-inner { gap: 4px; }
+  .topnav a { padding-inline: 2px; }
+  .theme-toggle { width: 34px; height: 34px; }
 }
 
 @media (orientation: portrait) {
