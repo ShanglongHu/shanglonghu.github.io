@@ -32,7 +32,15 @@
   /* ---------- Top bar border once the page scrolls ---------- */
 
   const topbar = document.querySelector(".topbar");
-  const onScroll = () => topbar?.classList.toggle("is-scrolled", window.scrollY > 8);
+  const backToTop = document.querySelector(".back-to-top");
+  const onScroll = () => {
+    topbar?.classList.toggle("is-scrolled", window.scrollY > 8);
+    if (backToTop) backToTop.hidden = window.scrollY <= 0;
+  };
+  backToTop?.addEventListener("click", () => {
+    window.scrollTo({ top: 0 });
+    onScroll();
+  });
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 

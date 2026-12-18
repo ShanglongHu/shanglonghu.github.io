@@ -29,8 +29,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"></noscript>
-  <link rel="stylesheet" href="./style.css?v=49">
-  <script defer src="./script.js?v=2"></script>
+  <link rel="stylesheet" href="./style.css?v=52">
+  <script defer src="./script.js?v=3"></script>
   <script defer src="./analytics.js?v=2"></script>
   <script type="application/ld+json">
     {
@@ -48,12 +48,11 @@
     }
   </script>
 </head>
-<body>
+<body id="page-top">
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="#about">Shanglong Hu</a>
       <nav class="topnav" aria-label="Page sections">
         <a href="#research">Research</a>
         <a href="#publication">Papers</a>
@@ -104,7 +103,6 @@
 
     <main id="main-content" class="content" tabindex="-1">
       <section id="about" class="section">
-        <p class="hero">I want to <em>understand the mind</em> by building agents that keep learning from their own experience.</p>
         <p class="intro">I am a Bachelor of Science student at the University of Sydney, majoring in <strong>Mathematics and Computer Science</strong>. My main research interest is <strong class="intro-key">Continual Reinforcement Learning</strong>, which I see as a way to study how minds can emerge through ongoing interaction with the world.</p>
 
         <div class="news" aria-labelledby="news-title">
@@ -153,7 +151,7 @@
             <h3 class="paper-title">Phantoms for Other Minds: Calibrating Structural Inference with Artificial Agents</h3>
             <p class="paper-authors"><strong>Shanglong Hu</strong>, Zewen Shen</p>
             <p class="paper-venue">AAAI 2027 Workshop on Theory of Mind for AI (ToM4AI)</p>
-            <p class="paper-tldr"><span>TL;DR</span> On reinforcement learning and active inference agents with known ground truth, structural alignment is confident yet wrong when one agent projects goals onto another, even without world symmetry. We call this the <strong>projection illusion</strong>.</p>
+            <p class="paper-tldr"><span>TL;DR</span> On reinforcement learning and active inference agents with known ground truth, <strong>structural alignment is confident yet wrong</strong> when one agent projects goals onto another, <strong>even without world symmetry</strong>. We call this the <strong>projection illusion</strong>.</p>
             <div class="paper-links">
               <a class="btn btn-primary" href="./ShanglongHu_Phantoms_for_Other_Minds.pdf" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5L13 3.5zM8 13h8v1.6H8V13zm0 3.4h8V18H8v-1.6z"/></svg>PDF (submission)</a>
@@ -161,7 +159,7 @@
             </div>
             <details class="paper-more">
               <summary>Abstract</summary>
-              <p>Theory of Mind (ToM) asks what another agent believes; a harder question is how things seem to it. Consciousness science aligns qualia structures across individuals, and a recent proposal grades such inferences from isomorphism through adjunction to none, but the grading is informal and unchecked against ground truth. For symmetric structures, exact adjunctions reduce to isometries, so what can be graded is approximate isometry (Gromov–Hausdorff distance), along two axes: defect and ambiguity. We test both on phantoms: reinforcement learning and active inference agents whose true correspondence is known. Ambiguity matches theory, yet confidence and correctness come apart. When one of two agents in the same world learns rotated goals, alignment stays confident but sends 36–70% of states to their goal-role counterparts; in a world without symmetry, 65% go there from behaviour alone. We call this the <strong>projection illusion</strong>: alignment confidence must be calibrated before it is trusted on people or machines.</p>
+              <p>Theory of Mind (ToM) asks what another agent believes; a harder question is how things seem to it. Consciousness science aligns qualia structures across individuals, and a recent proposal grades such inferences from isomorphism through adjunction to none, but the grading is informal and unchecked against ground truth. For symmetric structures, exact adjunctions reduce to isometries, so what can be graded is approximate isometry (Gromov–Hausdorff distance), along two axes: <strong>defect and ambiguity</strong>. We test both on phantoms: reinforcement learning and active inference agents whose true correspondence is known. Ambiguity matches theory, yet <strong>confidence and correctness come apart</strong>. When one of two agents in the same world learns rotated goals, alignment stays confident but sends <strong>36–70% of states to their goal-role counterparts</strong>; <strong>in a world without symmetry, 65% go there from behaviour alone</strong>. We call this the <strong>projection illusion</strong>: <strong>alignment confidence must be calibrated</strong> before it is trusted on people or machines.</p>
             </details>
             <details class="paper-more">
               <summary>BibTeX</summary>
@@ -222,15 +220,17 @@
         <h2 class="section-title">Experience</h2>
         <ol class="timeline">
           <li class="timeline-item">
-            <p class="timeline-meta"><time datetime="2026-07">July 2026</time> · Shanghai</p>
-            <h3><a href="https://www.sii.edu.cn/2026/0727/c60a1166/page.htm" target="_blank" rel="noopener noreferrer">2026 Openmind Summer School on Reinforcement Learning&nbsp;<svg width="0.85em" height="0.85em" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="none" d="M13 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-7M15 3h6v6m0-6-9 9"/></svg></a></h3>
-            <p class="timeline-project">Predictive State Representations for Continual Reinforcement Learning: An Exploratory Study</p>
-            <p class="timeline-note">Team project</p>
-            <a class="badge badge-warm badge-link" href="./thoughtfulness-award.jpg" target="_blank" rel="noopener noreferrer" aria-label="View Thoughtfulness Award certificate, presented by Prof. Rich Sutton">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a6 6 0 0 0-3.6 10.8L7 22l5-2.6L17 22l-1.4-9.2A6 6 0 0 0 12 2zm0 2.2a3.8 3.8 0 1 1 0 7.6 3.8 3.8 0 0 1 0-7.6z"/></svg>
-              <span>Thoughtfulness Award<br>Presented by Prof. Rich Sutton</span>
-              <span aria-hidden="true">↗</span>
-            </a>
+            <div class="timeline-content">
+              <p class="timeline-meta"><time datetime="2026-07">July 2026</time> · Shanghai</p>
+              <h3><a href="https://www.sii.edu.cn/2026/0727/c60a1166/page.htm" target="_blank" rel="noopener noreferrer">2026 Openmind Summer School on Reinforcement Learning&nbsp;<svg width="0.85em" height="0.85em" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="none" d="M13 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-7M15 3h6v6m0-6-9 9"/></svg></a></h3>
+              <p class="timeline-note">Team project</p>
+              <p class="timeline-project">Predictive State Representations for Continual Reinforcement Learning: An Exploratory Study</p>
+              <a class="badge badge-warm badge-link timeline-award" href="./thoughtfulness-award.jpg" target="_blank" rel="noopener noreferrer" aria-label="View Thoughtfulness Award certificate, presented by Prof. Rich Sutton">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a6 6 0 0 0-3.6 10.8L7 22l5-2.6L17 22l-1.4-9.2A6 6 0 0 0 12 2zm0 2.2a3.8 3.8 0 1 1 0 7.6 3.8 3.8 0 0 1 0-7.6z"/></svg>
+                <span>Thoughtfulness Award<span class="timeline-award-presenter">Presented by Prof. Rich Sutton</span></span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </li>
         </ol>
       </section>
@@ -240,10 +240,13 @@
         <nav aria-label="Footer">
           <a href="mailto:shhu7334@uni.sydney.edu.au">Email</a>
           <a href="./privacy.html">Privacy</a>
-          <a href="#about">Back to top ↑</a>
+          <a href="#page-top">Back to top ↑</a>
         </nav>
       </footer>
     </main>
   </div>
+  <button class="back-to-top" type="button" aria-label="Back to top" title="Back to top" hidden>
+    <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="none" d="M12 19V5m-6 6 6-6 6 6"/></svg>
+  </button>
 </body>
 </html>
