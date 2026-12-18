@@ -807,6 +807,10 @@ html:not(.js) .copy-btn { display: none; }
   .headshot { width: calc(var(--headshot-size) * .9); height: calc(var(--headshot-size) * .9); }
 }
 
+@media (orientation: landscape) and (min-width: 901px) {
+  .headshot { width: calc(var(--headshot-size) * .855); height: calc(var(--headshot-size) * .855); }
+}
+
 @media (max-width: 360px) {
   .topbar-inner { gap: 4px; }
   .topnav a { padding-inline: 2px; }
