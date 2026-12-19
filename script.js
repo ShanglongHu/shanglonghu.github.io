@@ -5,6 +5,21 @@
   const THEME_KEY = "shl_theme";
   const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
+  /* ---------- Responsive education placement ---------- */
+
+  const education = document.getElementById("education");
+  const educationSidebar = education?.parentElement;
+  const introduction = document.querySelector("#about > .intro");
+  const portraitQuery = window.matchMedia("(orientation: portrait)");
+  if (education && educationSidebar && introduction) {
+    const placeEducation = () => {
+      if (portraitQuery.matches) introduction.after(education);
+      else educationSidebar.append(education);
+    };
+    portraitQuery.addEventListener("change", placeEducation);
+    placeEducation();
+  }
+
   /* ---------- Theme toggle ---------- */
 
   const effectiveTheme = () =>
