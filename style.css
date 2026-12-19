@@ -834,6 +834,9 @@ html:not(.js) .copy-btn { display: none; }
   .socials { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; }
   .socials a { flex-direction: column; justify-content: center; gap: 4px; padding: 9px 3px; text-align: center; }
   .edu { grid-column: 1 / -1; margin-top: 0; }
+}
+
+@media (orientation: portrait), (max-width: 720px) {
   #about > .edu { margin: 20px 0 0; padding: 16px 0; }
   #about > .news { margin-top: 24px; }
 }

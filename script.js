@@ -10,15 +10,15 @@
   const education = document.getElementById("education");
   const educationSidebar = document.querySelector(".sidebar");
   const introduction = document.querySelector("#about > .intro");
-  const portraitQuery = window.matchMedia("(orientation: portrait)");
+  const singleColumnQuery = window.matchMedia("(orientation: portrait), (max-width: 720px)");
   if (education && educationSidebar && introduction) {
     const placeEducation = () => {
-      if (portraitQuery.matches) introduction.after(education);
+      if (singleColumnQuery.matches) introduction.after(education);
       else educationSidebar.append(education);
     };
     placeEducation();
-    if (portraitQuery.addEventListener) portraitQuery.addEventListener("change", placeEducation);
-    else portraitQuery.addListener(placeEducation);
+    if (singleColumnQuery.addEventListener) singleColumnQuery.addEventListener("change", placeEducation);
+    else singleColumnQuery.addListener(placeEducation);
   }
 
   /* ---------- Theme toggle ---------- */
