@@ -8,7 +8,7 @@
   /* ---------- Responsive education placement ---------- */
 
   const education = document.getElementById("education");
-  const educationSidebar = education?.parentElement;
+  const educationSidebar = document.querySelector(".sidebar");
   const introduction = document.querySelector("#about > .intro");
   const portraitQuery = window.matchMedia("(orientation: portrait)");
   if (education && educationSidebar && introduction) {
@@ -16,8 +16,9 @@
       if (portraitQuery.matches) introduction.after(education);
       else educationSidebar.append(education);
     };
-    portraitQuery.addEventListener("change", placeEducation);
     placeEducation();
+    if (portraitQuery.addEventListener) portraitQuery.addEventListener("change", placeEducation);
+    else portraitQuery.addListener(placeEducation);
   }
 
   /* ---------- Theme toggle ---------- */
