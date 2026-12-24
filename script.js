@@ -5,6 +5,22 @@
   const THEME_KEY = "shl_theme";
   const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
+  /* ---------- Responsive education placement ---------- */
+
+  const education = document.getElementById("education");
+  const educationSidebar = document.querySelector(".sidebar");
+  const introduction = document.querySelector("#about > .intro");
+  const singleColumnQuery = window.matchMedia("(orientation: portrait), (max-width: 720px)");
+  if (education && educationSidebar && introduction) {
+    const placeEducation = () => {
+      if (singleColumnQuery.matches) introduction.after(education);
+      else educationSidebar.append(education);
+    };
+    placeEducation();
+    if (singleColumnQuery.addEventListener) singleColumnQuery.addEventListener("change", placeEducation);
+    else singleColumnQuery.addListener(placeEducation);
+  }
+
   /* ---------- Theme toggle ---------- */
 
   const effectiveTheme = () =>
@@ -32,7 +48,15 @@
   /* ---------- Top bar border once the page scrolls ---------- */
 
   const topbar = document.querySelector(".topbar");
-  const onScroll = () => topbar?.classList.toggle("is-scrolled", window.scrollY > 8);
+  const backToTop = document.querySelector(".back-to-top");
+  const onScroll = () => {
+    topbar?.classList.toggle("is-scrolled", window.scrollY > 8);
+    if (backToTop) backToTop.hidden = window.scrollY <= 0;
+  };
+  backToTop?.addEventListener("click", () => {
+    window.scrollTo({ top: 0 });
+    onScroll();
+  });
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
@@ -75,31 +99,45 @@
     updateActive();
   }
 
-  /* ---------- Gentle reveal on scroll ---------- */
+  /* ---------- Clipboard ---------- */
 
-  const revealItems = document.querySelectorAll(".reveal");
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!("IntersectionObserver" in window) || reduceMotion) {
-    revealItems.forEach((el) => el.classList.add("is-visible"));
-  } else {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    revealItems.forEach((el, i) => {
-      el.style.transitionDelay = `${Math.min(i % 3, 2) * 70}ms`;
-      observer.observe(el);
+  const copyText = async (text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (e) {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      let copied = false;
+      try { copied = document.execCommand("copy"); } catch (err) { /* clipboard unavailable */ }
+      area.remove();
+      return copied;
+    }
+  };
+
+  const emailToast = document.querySelector(".email-toast");
+  let emailToastTimer;
+  let emailToastClearTimer;
+  document.querySelectorAll(".copy-email").forEach((link) => {
+    link.addEventListener("click", async (event) => {
+      event.preventDefault();
+      const email = link.getAttribute("href").slice("mailto:".length);
+      const copied = await copyText(email);
+      clearTimeout(emailToastTimer);
+      clearTimeout(emailToastClearTimer);
+      emailToast.textContent = copied ? "Email copied to clipboard" : `Could not copy. Email: ${email}`;
+      emailToast.classList.add("is-visible");
+      emailToastTimer = setTimeout(() => {
+        emailToast.classList.remove("is-visible");
+        emailToastClearTimer = setTimeout(() => { emailToast.textContent = ""; }, 250);
+      }, 3000);
     });
-    // Safety net: never leave content hidden.
-    window.addEventListener("load", () => {
-      setTimeout(() => revealItems.forEach((el) => {
-        if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add("is-visible");
-      }), 300);
-    });
-  }
+  });
 
   /* ---------- Copy BibTeX ---------- */
 
@@ -107,22 +145,7 @@
     button.addEventListener("click", async () => {
       const target = document.getElementById(button.dataset.copyTarget || "");
       if (!target) return;
-      const text = target.textContent.trim();
-      let ok = false;
-      try {
-        await navigator.clipboard.writeText(text);
-        ok = true;
-      } catch (e) {
-        const area = document.createElement("textarea");
-        area.value = text;
-        area.setAttribute("readonly", "");
-        area.style.position = "fixed";
-        area.style.opacity = "0";
-        document.body.appendChild(area);
-        area.select();
-        try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
-        area.remove();
-      }
+      const ok = await copyText(target.textContent.trim());
       button.textContent = ok ? "Copied ✓" : "Press Ctrl+C";
       setTimeout(() => { button.textContent = "Copy"; }, 1800);
     });
